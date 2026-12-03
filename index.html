@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NU রেজাল্ট — রাষ্ট্রবিজ্ঞান, অনার্স ১ম বর্ষ</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif}
+body{background:linear-gradient(160deg,#fdf2f8,#eff6ff 50%,#ecfdf5);min-height:100vh;padding:16px}
+.wrap{max-width:720px;margin:0 auto}
+.top{background:linear-gradient(120deg,#6d28d9,#2563eb 60%,#0891b2);color:#fff;border-radius:24px;padding:22px;text-align:center}
+.top h1{font-size:26px}.top p{opacity:.95;margin-top:4px}
+.form{background:#fff;border-radius:22px;padding:20px;margin:16px 0;box-shadow:0 4px 14px #0001}
+.form label{display:block;font-weight:600;margin:10px 0 4px;color:#334155}
+.form input,.form select{width:100%;padding:13px 14px;border:1px solid #cbd5e1;border-radius:12px;font-size:17px}
+.form button{width:100%;margin-top:16px;padding:14px;border:0;border-radius:14px;font-size:19px;font-weight:700;color:#fff;background:linear-gradient(120deg,#22c55e,#16a34a);cursor:pointer}
+#msg{margin-top:12px;color:#b91c1c;font-weight:600;text-align:center}
+#card{padding:16px;border-radius:24px;background:linear-gradient(160deg,#fdf2f8,#eff6ff 50%,#ecfdf5)}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.info div{background:#fff;border-radius:16px;padding:10px;text-align:center;box-shadow:0 3px 10px #0001}
+.info small,.sm{display:block;color:#6b7280;font-size:13px}.info b{font-size:17px;color:#1e293b;word-break:break-word}
+.big{border-radius:20px;color:#fff;text-align:center;padding:16px;font-size:24px;font-weight:700;margin-bottom:12px}
+.big span{display:block;font-size:15px;font-weight:400;margin-top:3px}
+.row{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:10px 14px;margin-bottom:10px;box-shadow:0 3px 10px #0001;flex-wrap:wrap}
+.n{width:32px;height:32px;border-radius:50%;background:#ede9fe;color:#6d28d9;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.sub{flex:1;min-width:180px}.en{font-weight:700;color:#1e293b;line-height:1.25}.bn{color:#6d28d9;font-weight:600;font-size:14px}
+.g{width:58px;height:58px;border-radius:16px;color:#fff;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.m{text-align:center;min-width:70px}.m b{font-size:16px;color:#1e293b}
+.ok{font-weight:700;padding:7px 12px;border-radius:20px;background:#d1fae5;color:#047857;white-space:nowrap}
+.ok.no{background:#fee2e2;color:#b91c1c}
+.ft{text-align:center;color:#64748b;font-size:12px;margin-top:8px}
+#save{display:none;width:100%;margin-top:12px;padding:13px;border:0;border-radius:14px;font-size:18px;font-weight:700;color:#fff;background:linear-gradient(120deg,#6d28d9,#2563eb);cursor:pointer}
+</style></head><body><div class="wrap">
+<div class="top"><h1>🎓 অনার্স ১ম বর্ষ ফলাফল</h1><p>রাষ্ট্রবিজ্ঞান বিভাগ • জাতীয় বিশ্ববিদ্যালয়, বাংলাদেশ</p></div>
+<div class="form">
+ <label>পরীক্ষা</label><select disabled><option>Bachelor Degree (Honours) 1st Year</option></select>
+ <label>Exam Roll</label><input id="roll" inputmode="numeric" placeholder="পরীক্ষার রোল">
+ <label>Registration No.</label><input id="reg" inputmode="numeric" placeholder="রেজিস্ট্রেশন নম্বর">
+ <label>Exam Year</label><input id="year" inputmode="numeric" placeholder="যেমন 2025" value="2025">
+ <button id="go">রেজাল্ট দেখুন</button><div id="msg"></div>
+</div>
+<div id="out"></div><button id="save">📥 ছবি হিসেবে সেভ করুন</button>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const bnd=s=>String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const COL={'A+':'#10b981','A':'#10b981','A-':'#14b8a6','B+':'#3b82f6','B':'#3b82f6','B-':'#8b5cf6','C+':'#06b6d4','C':'#0ea5e9','D':'#f59e0b','F':'#ef4444'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function render(d){
+  const res=d.result||'', low=res.toLowerCase();
+  const cond=low.includes('conditional'), prom=low.includes('promoted')&&!cond;
+  const bg=prom?'linear-gradient(120deg,#10b981,#059669)':cond?'linear-gradient(120deg,#f59e0b,#ea580c)':'linear-gradient(120deg,#ef4444,#b91c1c)';
+  const note=prom?'সব কোর্সে পাস, ২য় বর্ষে উঠেছে!':cond?'কিছু কোর্স বাকি আছে, শর্তসাপেক্ষে ২য় বর্ষে উঠেছে':'ফলাফল অনুযায়ী উত্তীর্ণ হয়নি';
+  const rows=d.courses.map((c,i)=>`<div class="row"><div class="n">${bnd(i+1)}</div>
+   <div class="sub"><div class="en">${esc(c.en)}</div><div class="bn">${esc(c.bn)}</div><span class="sm">কোড: ${esc(c.code)}</span></div>
+   <div class="g" style="background:${COL[c.grade]||'#ef4444'};${c.grade.length>3?'font-size:13px':''}">${esc(c.grade)}</div>
+   <div class="m"><span class="sm">GP</span><b>${esc(c.gp)}</b></div>
+   <div class="m"><span class="sm">নাম্বার (রেঞ্জ)</span><b>${c.marks==='—'?'—':bnd(c.marks)+' / '+bnd(c.full)}</b></div>
+   <div class="ok ${c.passed?'':'no'}">${c.passed?'✔ পাস':(c.grade==='F'?'✖ ফেল':'✖ '+esc(c.grade))}</div></div>`).join('');
+  $('out').innerHTML=`<div id="card"><div class="info"><div><small>নাম</small><b>${esc(d.name)}</b></div><div><small>রোল</small><b>${esc(d.roll)}</b></div><div><small>রেজিস্ট্রেশন</small><b>${esc(d.reg)}</b></div></div>
+  <div class="big" style="background:${bg}">ফলাফল: ${esc(res)}<span>${note}</span></div>${rows}
+  <div class="ft">নাম্বার = NU গ্রেডিং স্কেল অনুযায়ী সম্ভাব্য রেঞ্জ • রাষ্ট্রবিজ্ঞান বিভাগ</div></div>`;
+  $('save').style.display='block';
+}
+$('go').onclick=async()=>{
+  $('msg').textContent='';$('out').innerHTML='';$('save').style.display='none';
+  const q=new URLSearchParams({roll:$('roll').value.trim(),reg:$('reg').value.trim(),year:$('year').value.trim()});
+  $('go').textContent='খুঁজছি...';
+  try{const d=await (await fetch('/api/result?'+q)).json(); d.ok?render(d):$('msg').textContent=d.message;}
+  catch(e){$('msg').textContent='সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন।'}
+  $('go').textContent='রেজাল্ট দেখুন';
+};
+$('save').onclick=async()=>{
+  const c=await html2canvas($('card'),{scale:2,backgroundColor:null});
+  const a=document.createElement('a');a.download='result-'+$('roll').value+'.png';a.href=c.toDataURL('image/png');a.click();
+};
+</script></body></html>
